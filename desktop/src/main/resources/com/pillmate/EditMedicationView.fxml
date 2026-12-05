@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.pillmate.EditMedicationController"
+      spacing="10" alignment="TOP_LEFT" style="-fx-padding: 20;">
+
+    <Label text="Edit Medication" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+
+    <Label text="Name:" />
+    <TextField fx:id="nameField" />
+
+    <Label text="Dosage:" />
+    <TextField fx:id="dosageField" />
+
+    <Label text="Form:" />
+    <ComboBox fx:id="formComboBox" />
+
+    <Label text="Description:" />
+    <TextArea fx:id="descriptionArea" prefRowCount="3" />
+
+    <Label text="Stock Quantity:" />
+    <TextField fx:id="stockField" />
+
+    <Label text="Minimum Quantity (for alerts):" />
+    <TextField fx:id="minQtyField" />
+
+    <Label text="Image (optional):" />
+    <HBox spacing="10">
+        <Label fx:id="imagePathLabel" text="No image selected" />
+        <Button text="Choose Image" onAction="#handleChooseImage" />
+    </HBox>
+
+    <Button text="Save Changes" onAction="#handleSave" maxWidth="Infinity" />
+
+    <Button text="Delete Medication"
+            onAction="#handleDelete"
+            maxWidth="Infinity"
+            style="-fx-background-color: #ff4444; -fx-text-fill: white;" />
+
+</VBox>

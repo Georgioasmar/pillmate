@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml" fx:controller="com.pillmate.AddPrescriptionController"
+      spacing="10" alignment="CENTER" style="-fx-padding: 20;">
+
+    <Label text="Add New Prescription" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+
+    <TextField fx:id="prescriptionNameField" promptText="Prescription Name"/>
+    <TextField fx:id="doctorNameField" promptText="Doctor Name"/>
+
+    <DatePicker fx:id="startDatePicker" promptText="Start Date"/>
+    <DatePicker fx:id="expirationDatePicker" promptText="Expiration Date (optional)"/>
+
+    <TextArea fx:id="notesArea" promptText="Notes (optional)" prefRowCount="3"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Upload Photo" onAction="#handleUploadImage"/>
+        <Label fx:id="imagePathLabel" text="No file chosen" />
+    </HBox>
+
+    <Label text="Schedule:" style="-fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Times per period:"/>
+        <Spinner fx:id="timesSpinner" prefWidth="80"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Recurrence:"/>
+        <ComboBox fx:id="recurrenceBox" prefWidth="150"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Duration (in selected unit):"/>
+        <Spinner fx:id="durationSpinner" prefWidth="80"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Add Reminder Time" onAction="#handleAddTimeSlot"/>
+        <Label fx:id="timeSlotCountLabel" text="No times added"/>
+    </HBox>
+
+    <ListView fx:id="timeSlotsListView" prefHeight="100" prefWidth="300"/>
+
+    <Label text="Link to Medications:"/>
+    <ListView fx:id="medicationsListView" prefHeight="100"/>
+
+    <HBox spacing="15" alignment="CENTER">
+        <Button fx:id="addButton" onAction="#handleAdd" text="Add Prescription" />
+        <Button text="Cancel" onAction="#handleCancel"/>
+    </HBox>
+</VBox>

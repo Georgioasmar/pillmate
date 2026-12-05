@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.TableColumn?>
+
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.pillmate.RemindersController">
+    <center>
+        <VBox spacing="20" alignment="CENTER" prefWidth="600" prefHeight="400"
+              AnchorPane.topAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0">
+
+            <Label text="Medication Reminders"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;" />
+
+            <TableView fx:id="remindersTable" prefHeight="200" prefWidth="500">
+                <columns>
+                    <TableColumn fx:id="dateColumn" text="Date">
+                        <cellValueFactory>
+                            <PropertyValueFactory property="date"/>
+                        </cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="timeColumn" text="Time">
+                        <cellValueFactory>
+                            <PropertyValueFactory property="time"/>
+                        </cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="nameColumn" text="Prescription">
+                        <cellValueFactory>
+                            <PropertyValueFactory property="prescriptionName"/>
+                        </cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="takenColumn" text="Taken">
+                        <cellValueFactory>
+                            <PropertyValueFactory property="taken"/>
+                        </cellValueFactory>
+                    </TableColumn>
+
+                    <TableColumn fx:id="deleteColumn" text="Delete" prefWidth="60" style="-fx-alignment: CENTER;"/>
+
+                </columns>
+            </TableView>
+
+        </VBox>
+    </center>
+    <bottom>
+        <fx:include source="NavBar.fxml"/>
+    </bottom>
+</BorderPane>

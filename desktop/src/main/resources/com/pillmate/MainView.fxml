@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.pillmate.MainController">
+    <center>
+        <VBox spacing="20" alignment="CENTER" prefWidth="600" prefHeight="400">
+            <Label text="Welcome to PillMate!" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+            <Button text="My Medications" onAction="#goToMedications"/>
+            <Button text="Prescriptions" onAction="#goToPrescriptions"/>
+            <Button text="Reminders" onAction="#goToReminders"/>
+            <Button text="Logout" onAction="#handleLogout"/>
+        </VBox>
+    </center>
+    <bottom>
+        <fx:include source="NavBar.fxml"/>
+    </bottom>
+</BorderPane>

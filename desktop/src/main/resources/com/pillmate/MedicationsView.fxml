@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.pillmate.MedicationsController">
+
+    <top>
+        <VBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <!-- ... rest of your children ... -->
+
+
+
+        <!-- Title -->
+            <Label text="My Medications"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <!-- Add button -->
+            <ToolBar>
+                <Button text="Add Medication"
+                        onAction="#handleAddMedication"/>
+            </ToolBar>
+        </VBox>
+    </top>
+
+    <center>
+        <!-- TableView with columns bound to your Medication properties -->
+        <TableView fx:id="medicationsList"
+                   prefWidth="600"
+                   prefHeight="400">
+
+            <columns>
+                <TableColumn fx:id="colName"
+                             text="Name"
+                             prefWidth="150">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="name"/>
+                    </cellValueFactory>
+                </TableColumn>
+
+                <TableColumn fx:id="colDosage"
+                             text="Dosage"
+                             prefWidth="100">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="dosage"/>
+                    </cellValueFactory>
+                </TableColumn>
+
+                <TableColumn fx:id="colForm"
+                             text="Form"
+                             prefWidth="100">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="form"/>
+                    </cellValueFactory>
+                </TableColumn>
+
+                <TableColumn fx:id="colStock"
+                             text="In Stock"
+                             prefWidth="80">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="stockQuantity"/>
+                    </cellValueFactory>
+                </TableColumn>
+
+                <TableColumn fx:id="colMin"
+                             text="Min Qty"
+                             prefWidth="80">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="minQuantity"/>
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colEdit"
+                               text=""
+                               prefWidth="60"
+                               style="-fx-alignment: CENTER;"/>
+
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <fx:include source="NavBar.fxml"/>
+    </bottom>
+</BorderPane>

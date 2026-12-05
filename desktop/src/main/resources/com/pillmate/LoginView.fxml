@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.pillmate.LoginController">
+    <VBox spacing="10.0" alignment="CENTER" prefWidth="400.0" layoutX="100.0" layoutY="100.0">
+
+        <!-- ImageView for the icon -->
+        <ImageView fitHeight="100" preserveRatio="true">
+            <image>
+                <Image url="@/icon.png"/>
+            </image>
+        </ImageView>
+
+        <Label text="Welcome to PillMate" style="-fx-font-size: 20px;"/>
+        <TextField fx:id="emailField" promptText="Email"/>
+        <PasswordField fx:id="passwordField" promptText="Password"/>
+        <Button text="Login" onAction="#handleLogin"/>
+    </VBox>
+</AnchorPane>

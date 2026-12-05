@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.pillmate.EditPrescriptionController"
+      spacing="10" style="-fx-padding: 20;">
+    <Label text="Edit Prescription" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+
+    <Label text="Name:"/>
+    <TextField fx:id="nameField"/>
+
+    <Label text="Doctor:"/>
+    <TextField fx:id="doctorField"/>
+
+    <Label text="Start Date:"/>
+    <DatePicker fx:id="startDatePicker"/>
+
+    <Label text="Expiration Date:"/>
+    <DatePicker fx:id="expirationDatePicker"/>
+
+    <Label text="Notes:"/>
+    <TextArea fx:id="notesArea" prefRowCount="3"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Image:"/>
+        <Label fx:id="imagePathLabel" text="No image selected"/>
+        <Button fx:id="uploadImageButton" text="Change Image" onAction="#handleUploadImage"/>
+    </HBox>
+
+    <Separator />
+    <Label text="Schedule:" style="-fx-font-weight: bold;" />
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Times per period:"/>
+        <Spinner fx:id="timesSpinner" prefWidth="80"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Recurrence:"/>
+        <ComboBox fx:id="recurrenceBox" prefWidth="150"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Duration:"/>
+        <Spinner fx:id="durationSpinner" prefWidth="80"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button fx:id="addTimeSlotButton" text="Add Time Slot" onAction="#handleAddTimeSlot"/>
+        <Label fx:id="timeSlotCountLabel" text="No times added"/>
+    </HBox>
+
+    <ListView fx:id="timeSlotsListView" prefHeight="100"/>
+
+    <Separator />
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="saveButton" text="Save Changes" onAction="#handleSave"/>
+        <Button fx:id="deleteButton" text="Delete Prescription" onAction="#handleDelete"
+                style="-fx-background-color: #ff4444; -fx-text-fill: white;"/>
+        <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancel"/>
+    </HBox>
+</VBox>

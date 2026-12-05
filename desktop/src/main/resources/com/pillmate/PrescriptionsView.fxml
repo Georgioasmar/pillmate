@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.pillmate.PrescriptionsController">
+    <center>
+        <VBox spacing="20" alignment="CENTER" prefWidth="600" prefHeight="400" AnchorPane.topAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0">
+            <Label text="My Prescriptions" style="-fx-font-size: 22px; -fx-font-weight: bold;" />
+
+            <ListView fx:id="prescriptionList" prefHeight="200" prefWidth="500"/>
+
+            <Button text="Add Prescription" onAction="#handleNewPrescription"/>
+        </VBox>
+    </center>
+    <bottom>
+        <fx:include source="NavBar.fxml"/>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox spacing="10" alignment="CENTER" prefHeight="50" style="-fx-background-color: #2fc4b2; -fx-padding: 10px;" xmlns:fx="http://javafx.com/fxml" fx:controller="com.pillmate.NavBarController">
+    <Button text="Home" onAction="#goHome"/>
+    <Button text="Medications" onAction="#goToMedications"/>
+    <Button text="Prescriptions" onAction="#goToPrescriptions"/>
+    <Button text="Reminders" onAction="#goToReminders"/>
+    <Button text="Logout" onAction="#handleLogout"/>
+</HBox>
